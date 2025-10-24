@@ -1,0 +1,5 @@
+# PyCharm Files
+.idea/
+
+# Python Virtual Environment
+.venv/
