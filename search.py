@@ -87,17 +87,76 @@ def depthFirstSearch(problem):
     print("Start's successors:", problem.getSuccessors(problem.getStartState()))
     """
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    fringe = util.Stack()
+    startState = problem.getStartState()
+    startNode = (startState, [])
+    fringe.push(startNode)
+    visitedStates = []
+
+    if problem.isGoalState(problem.getStartState()):
+        return []
+
+
+    while not fringe.isEmpty():
+        currentState, actions = fringe.pop()
+        if currentState not in visitedStates:
+            visitedStates.append(currentState)
+            if problem.isGoalState(currentState):
+                return actions
+            else:
+                successors = problem.getSuccessors(currentState)
+                for state, action, cost in successors:
+                    if state not in visitedStates:
+                        fringe.push((state, actions + [action]))
+    return None
+
 
 def breadthFirstSearch(problem):
     """Search the shallowest nodes in the search tree first."""
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    # util.raiseNotDefined()
+    fringe = util.PriorityQueue()
+    startState = problem.getStartState()
+    startNode = (startState, [])
+    i = 0
+    fringe.push(startNode, i)
+    visitedStates = []
+    while not fringe.isEmpty():
+        currentState, actions = fringe.pop()
+        if currentState not in visitedStates:
+            visitedStates.append(currentState)
+            if problem.isGoalState(currentState):
+                return actions
+            else:
+                successors = problem.getSuccessors(currentState)
+                for state, action, cost in successors:
+                    if state not in visitedStates:
+                        i = i + 1
+                        fringe.push((state, actions + [action]), i)
 
 def uniformCostSearch(problem):
     """Search the node of least total cost first."""
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    # util.raiseNotDefined()
+    fringe = util.PriorityQueue()
+    startState = problem.getStartState()
+    startNode = (startState, [])
+    i = 0
+    fringe.push(startNode, i)
+    visitedStates = []
+    while not fringe.isEmpty():
+        currentState, actions = fringe.pop()
+        if currentState not in visitedStates:
+            visitedStates.append(currentState)
+            if problem.isGoalState(currentState):
+                return actions
+            else:
+                successors = problem.getSuccessors(currentState)
+                for state, action, cost in successors:
+                    if state not in visitedStates:
+                        
+                        i += cost
+                        fringe.push((state, actions + [action]), i)
 
 def nullHeuristic(state, problem=None):
     """
